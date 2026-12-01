@@ -4,11 +4,13 @@
 
 **하나금융그룹 × 금융감독원 청년 금융인재 양성 프로젝트** 예선(4인 팀)에서 본선 합격을 이끈 발표용 프로토타입입니다. 이후 본선에서 결선 진출작 [FinMate](https://github.com/gaga-studio/finmate-app)로 발전했습니다.
 
-![Student Start Mode 데모 미리보기](output/video/demo_88s_euna_preview.gif)
+<p align="center">
+  <img src="output/video/demo_88s_euna_preview.gif" alt="Student Start Mode 데모 미리보기" width="740" />
+</p>
 
 | 항목 | 내용 |
 |---|---|
-| 성과 · 역할 | 하나 청년 금융인재 예선 본선 합격 · 인터랙티브 HTML 프로토타입 · 상태 규칙 · 시연 영상 제작 |
+| 성과 | 하나 청년 금융인재 예선 본선 합격 · 인터랙티브 HTML 프로토타입 · 상태 규칙 · 시연 영상 제작 |
 | 기술 | HTML · CSS · JavaScript (별도 빌드 없는 단일 정적 파일) |
 
 ## 기획 배경과 상태 규칙 구조
@@ -27,7 +29,7 @@
 | 최종 HTML | [`demo.html`](demo.html) | 발표 · 녹화 기본 진입 파일 (보관용 사본: [`demo_88s_euna.html`](demo_88s_euna.html)) |
 | 최종 영상 | [`output/video/demo_88s_euna_final.mp4`](output/video/demo_88s_euna_final.mp4) | 4K H.264 + AAC 발표 영상 |
 | 미리보기 GIF | [`output/video/demo_88s_euna_preview.gif`](output/video/demo_88s_euna_preview.gif) | 전체 시연 흐름 요약 GIF |
-| 오디오 문서 | [`docs/audio/demo_88s_euna_audio_events.md`](docs/audio/demo_88s_euna_audio_events.md) | 효과음 타임코드 · [출처 문서](docs/audio/demo_88s_euna_audio_sources.md) |
+| 오디오 | [`docs/audio/demo_88s_euna_audio_events.md`](docs/audio/demo_88s_euna_audio_events.md) | 효과음 타임코드 · [출처 문서](docs/audio/demo_88s_euna_audio_sources.md) |
 
 ## 실행 방법
 
