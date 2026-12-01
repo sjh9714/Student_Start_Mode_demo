@@ -1,90 +1,54 @@
 # Hana EZ Student Start Mode 데모
 
+> 외국인 유학생 입국 초기 금융 온보딩을 맞춤 체크리스트로 풀어낸 인터랙티브 프로토타입
+
+**하나 청년 금융인재 양성 프로젝트** 예선(4인 팀)에서 본선 합격을 이끈 발표용 정적 HTML 프로토타입입니다. 외국인 유학생이 입국 직후 겪는 비자 · ARC · 휴대폰 · 계좌 · 카드 · 송금의 순서 문제를 `Hana EZ` 안의 단계별 체크리스트 흐름으로 시각화했습니다.
+
 ![Student Start Mode 데모 미리보기](output/video/demo_88s_euna_preview.gif)
 
-외국인 유학생의 입국 초기 금융 온보딩을 `Hana EZ` 안의 맞춤 체크리스트 흐름으로 보여주는 발표용 정적 HTML 데모입니다. **하나 청년 금융인재 양성 프로젝트**에서 디지털기술(AI, 블록체인 등)을 활용한 ESG 및 미래금융서비스 개발 주제로 진행한 4인 프로젝트 산출물입니다. 최종 시연 기준 파일은 `demo.html`이며, 동일한 최종본을 보관하기 위해 `demo_88s_euna.html`도 함께 유지합니다.
+| 설계 포인트 | 한 일 | 결과 |
+|---|---|---|
+| [서로 의존하는 유학생 금융 절차를 상태 규칙으로 정리한다](#1-서로-의존하는-유학생-금융-절차를-상태-규칙으로-정리한다) | 학교 · 비자 · 국적 · ARC 상태 입력 → 지금 가능 / 다음 단계 / 잠김 판정 + ARC 수령 시 자동 해제, AI는 규정 · 서류 질문 보조로 분리 | 단일 HTML 프로토타입 · 발표용 4K 영상(`demo_88s_euna_final.mp4`) 제작 · 본선 합격 |
 
-## 프로젝트 맥락
+## 1. 서로 의존하는 유학생 금융 절차를 상태 규칙으로 정리한다
 
-이 저장소는 단순 정적 페이지 실험이 아니라, 하나 청년 금융인재 양성 프로젝트 안에서 유학생 금융 접근성 문제를 미래금융서비스 관점으로 풀어낸 발표용 프로토타입입니다. README에서는 최종 데모 파일뿐 아니라, 금융 온보딩 문제 정의와 Hana EZ 기반 시연 흐름이 드러나도록 정리합니다.
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture/story-onboarding-rules-dark.svg"><img src="docs/assets/architecture/story-onboarding-rules-light.svg" alt="유학생 입국 조건 입력에서 규칙 기반 체크리스트 해제와 AI 도우미 보조로 이어지는 흐름" width="880"/></picture>
 
-| 구분 | 내용 |
-| --- | --- |
-| 진행 프로젝트 | 하나 청년 금융인재 양성 프로젝트 |
-| 주제 | 디지털기술(AI, 블록체인 등)을 활용한 ESG 및 미래금융서비스 개발 |
-| 팀 규모 | 4인 프로젝트 |
-| 산출물 | 유학생 금융 온보딩을 시연하는 Hana EZ Student Start Mode 정적 HTML 데모 |
+**문제**
 
-## 문제와 아이디어
+- 외국인 유학생은 입국 직후 비자 · ARC(외국인등록증) · 휴대폰 · 계좌 · 체크카드 · 송금처럼 앞 단계가 끝나야 다음이 열리는 절차를 짧은 기간에 처리해야 합니다.
+- 단순 정보 나열 화면에서는 "지금 당장 할 수 있는 일"과 "ARC 수령 뒤에 해야 할 일"을 구분하기 어렵습니다.
 
-유학생은 입국 직후 비자, ARC, 휴대폰, 계좌, 카드, 송금처럼 서로 의존하는 절차를 짧은 시간 안에 처리해야 합니다. 이 데모는 사용자의 학교, 비자, 국적, ARC 상태, 필요한 금융 서비스를 입력받아 지금 가능한 일과 다음에 해야 할 일을 구분해 보여주는 온보딩 경험을 시각화합니다.
+**해결**
 
-핵심 방향은 "정보를 모아두는 화면"보다 "현재 상태에서 필요한 금융 여정을 먼저 정리해 주는 화면"입니다. 체크리스트 판단은 상태와 규칙을 중심으로 두고, AI 채팅은 사용자의 세부 질문과 상황 설명을 돕는 보조 역할로 설계했습니다.
-
-## 주요 시나리오
-
-- 온보딩 설문: 학교, 비자, 국적, ARC 수령 상태, 필요한 금융 서비스 선택
-- 금융 체크리스트: 지금 가능, 다음 단계, 잠김 항목을 나눠 표시
-- 상태 변화 반영: ARC 수령 같은 변화가 생기면 잠긴 항목을 해제하고 다음 작업을 안내
-- 스마트 캘린더: 비자 만료일, ARC 수령일, 계좌 개설 권장일, 건강검진, 체크카드 발급 일정 표시
-- AI 금융 도우미: 이체 한도, 장학금 계좌, 서류 준비처럼 맥락형 질문에 답변
-- 출처 표시: 하나은행과 금융 규정 기반 안내임을 UI 안에서 함께 노출
+- 사용자의 학교 · 비자 · 국적 · ARC 상태 · 필요한 금융 서비스를 입력받아 **지금 가능 / 다음 단계 / 잠김** 항목을 규칙으로 나눠 보여 주고, ARC 수령 같은 상태 변화가 생기면 잠긴 항목을 해제합니다.
+- 스마트 캘린더(비자 만료일 · ARC 수령일 · 계좌 개설 권장일 · 건강검진 · 카드 발급)를 함께 제공하고, AI 금융 도우미는 이체 한도 · 장학금 계좌 · 서류 준비 같은 맥락형 질문과 하나은행 규정 출처 안내를 보조하도록 역할을 나눴습니다.
+- 하나의 정적 HTML(`demo.html`) 안에서 온보딩 · 체크리스트 · 캘린더 · AI 채팅을 순차 시연하며 `?mode=short` 파라미터로 발표 길이에 맞춘 타이밍을 조절합니다.
 
 ## 최종 산출물
 
 | 구분 | 파일 | 설명 |
-| --- | --- | --- |
-| 최종 HTML | [demo.html](demo.html) | 발표와 녹화에 사용하는 기본 진입 파일 |
-| 보관용 HTML | [demo_88s_euna.html](demo_88s_euna.html) | 최종본 원본 이름을 유지한 동일 HTML |
-| 최종 MP4 | [output/video/demo_88s_euna_final.mp4](output/video/demo_88s_euna_final.mp4) | 4K H.264 + AAC 발표 영상 |
-| README GIF | [output/video/demo_88s_euna_preview.gif](output/video/demo_88s_euna_preview.gif) | 전체 흐름을 빠르게 훑는 미리보기 |
-| 오디오 이벤트 | [docs/audio/demo_88s_euna_audio_events.md](docs/audio/demo_88s_euna_audio_events.md) | 효과음 타임코드와 역할 |
-| 오디오 소스 | [docs/audio/demo_88s_euna_audio_sources.md](docs/audio/demo_88s_euna_audio_sources.md) | 배경음악과 효과음 출처 |
+|---|---|---|
+| 최종 HTML | [`demo.html`](demo.html) | 발표 · 녹화 기본 진입 파일 (보관용 사본: [`demo_88s_euna.html`](demo_88s_euna.html)) |
+| 최종 영상 | [`output/video/demo_88s_euna_final.mp4`](output/video/demo_88s_euna_final.mp4) | 4K H.264 + AAC 발표 영상 |
+| 미리보기 GIF | [`output/video/demo_88s_euna_preview.gif`](output/video/demo_88s_euna_preview.gif) | 전체 시연 흐름 요약 GIF |
+| 오디오 문서 | [`docs/audio/demo_88s_euna_audio_events.md`](docs/audio/demo_88s_euna_audio_events.md) | 효과음 타임코드 · [출처 문서](docs/audio/demo_88s_euna_audio_sources.md) |
 
 ## 실행 방법
 
-정적 HTML 데모라 별도 빌드가 필요하지 않습니다. 이미지와 폰트 로딩을 안정적으로 확인하려면 로컬 서버로 여는 편이 좋습니다.
+별도 빌드가 필요 없는 정적 HTML 데모입니다. 이미지 · 폰트 로딩을 위해 로컬 서버로 여는 편이 안정적입니다.
 
 ```bash
 python3 -m http.server 8000
+# 짧은 발표 흐름: http://localhost:8000/demo.html?mode=short
+# 전체 타임라인:  http://localhost:8000/demo.html
 ```
 
-브라우저에서 아래 주소를 엽니다.
+## 한계
 
-```text
-http://localhost:8000/demo.html?mode=short
-```
+- 실제 금융 상품 가입이나 외부 은행 API · 라이브 LLM을 호출하지 않는 발표용 정적 프로토타입입니다.
+- 공모전 배경 · 경쟁사 분석 · 상태 전이 기획 초안은 `user_documents/`에, 이전 실험 HTML은 `archive/html/`에 분리 보관했습니다.
 
-`mode=short`는 짧은 발표 흐름 확인에 사용합니다. 전체 타임라인을 확인하려면 쿼리 없이 `demo.html`을 열면 됩니다.
+## 사용 기술
 
-## 파일 구조
-
-```text
-.
-├─ demo.html
-├─ demo_88s_euna.html
-├─ imgs/
-│  ├─ greet.png
-│  └─ star.png
-├─ docs/audio/
-│  ├─ demo_88s_euna_audio_events.md
-│  └─ demo_88s_euna_audio_sources.md
-├─ output/
-│  ├─ audio_work/
-│  └─ video/
-├─ user_documents/           # 아이디어, 배경, 아키텍처, 발표 자료 초안
-└─ archive/html/             # 이전 실험 HTML 보관
-```
-
-## 구현 포인트
-
-- 하나의 HTML 안에서 모바일 앱 형태의 온보딩, 체크리스트, 캘린더, 채팅 화면을 순차 시연
-- `mode` 파라미터로 발표 길이에 맞춘 pacing 조정
-- 영상 제작을 위해 타이틀 카드, 푸시 배너, 탭 전환, 채팅 입력, 출처 표시 타이밍을 스크립트화
-- 배경음악과 UI 효과음의 출처 및 사용 타임코드를 문서로 분리
-
-## 참고 사항
-
-- 실제 금융 상품 가입이나 외부 서비스 호출을 수행하지 않는 발표용 프로토타입입니다.
-- `user_documents/`에는 공모전 배경, 아이디어 제안, 경쟁사 분석, 상태 전이 설계 등 기획 산출물이 함께 들어 있습니다.
-- 기존 실험 HTML은 `archive/html/`에 보관하고, 발표 기준은 루트의 `demo.html`로 통일했습니다.
+HTML · CSS · JavaScript (단일 정적 파일 프로토타입)
